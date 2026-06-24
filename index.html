@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYC — June 27 · July 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────── */
+:root {
+  --black:       #111111;
+  --white:       #ffffff;
+  --canvas:      #ffffff;
+  --surface:     #f5f4f2;
+  --hairline:    #e8e5e1;
+  --ink:         #111111;
+  --muted:       #888884;
+
+  --lime:        #d4f73c;
+  --lilac:       #e0d5ff;
+  --cream:       #fdf5e0;
+  --mint:        #c8f4e6;
+  --pink:        #ffd5e5;
+  --coral:       #ffc4a8;
+  --navy:        #1a1748;
+  --magenta:     #f03672;
+
+  --r-sm:   6px;
+  --r-md:   8px;
+  --r-lg:   24px;
+  --r-xl:   32px;
+  --r-pill: 9999px;
+
+  --sans: 'Inter', 'SF Pro Display', system-ui, helvetica, sans-serif;
+  --display: 'Roboto', 'SF Pro Display', system-ui, helvetica, sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', menlo, monospace;
+}
+
+/* ── RESET ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+/* ── TYPOGRAPHY ─────────────────────────────────────── */
+.t-display {
+  font-family: var(--display);
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+  line-height: 1.00;
+  letter-spacing: -1.4px;
+}
+.t-display-lg {
+  font-family: var(--display);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+.t-headline {
+  font-size: 24px;
+  font-weight: 540;
+  line-height: 1.35;
+  letter-spacing: -0.26px;
+}
+.t-body-lg { font-size: 18px; font-weight: 320; line-height: 1.50; letter-spacing: -0.2px; }
+.t-body    { font-size: 16px; font-weight: 320; line-height: 1.50; letter-spacing: -0.14px; }
+.t-body-sm { font-size: 14px; font-weight: 330; line-height: 1.45; }
+.t-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.t-btn {
+  font-size: 15px;
+  font-weight: 480;
+  line-height: 1.4;
+  letter-spacing: -0.10px;
+}
+
+/* ── HEADER / NAV ───────────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--black);
+  color: var(--white);
+  padding: 0 24px;
+}
+.nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+}
+.nav-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.nav-brand .wordmark {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--white);
+}
+.nav-brand .date-range {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.nav-actions { display: flex; gap: 8px; align-items: center; }
+.btn-pill-sm {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 480; letter-spacing: -0.1px;
+  cursor: pointer; border: none; transition: opacity 0.15s;
+  white-space: nowrap;
+}
+.btn-pill-sm:hover { opacity: 0.85; }
+.btn-primary { background: var(--white); color: var(--black); }
+.btn-secondary { background: rgba(255,255,255,0.12); color: var(--white); }
+
+/* ── DAY TABS ───────────────────────────────────────── */
+.day-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 10px 0 11px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.tab:hover { color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.08); }
+.tab.active { background: var(--white); color: var(--black); }
+
+/* ── MAIN LAYOUT ────────────────────────────────────── */
+main { max-width: 740px; margin: 0 auto; padding: 0 20px 96px; }
+.day-section { display: none; }
+.day-section.active { display: block; }
+
+/* ── DAY HERO ───────────────────────────────────────── */
+.day-hero {
+  padding: 56px 0 40px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 40px;
+}
+.day-hero .eyebrow { margin-bottom: 16px; display: block; }
+.day-hero h2 { display: block; }
+.day-hero .sub {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 320;
+  color: var(--muted);
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+}
+
+/* ── COLOR BLOCKS ───────────────────────────────────── */
+.block {
+  border-radius: var(--r-lg);
+  padding: 36px 40px;
+  margin: 32px 0;
+}
+.block-lime   { background: var(--lime); }
+.block-lilac  { background: var(--lilac); }
+.block-cream  { background: var(--cream); }
+.block-mint   { background: var(--mint); }
+.block-coral  { background: var(--coral); }
+.block-navy   { background: var(--navy); color: var(--white); }
+.block-pink   { background: var(--pink); }
+
+.block .block-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  opacity: 0.55;
+}
+.block-navy .block-label { opacity: 0.45; color: var(--white); }
+.block h3 {
+  font-size: 22px;
+  font-weight: 540;
+  line-height: 1.25;
+  letter-spacing: -0.26px;
+  margin-bottom: 8px;
+}
+.block p {
+  font-size: 15px;
+  font-weight: 320;
+  line-height: 1.6;
+  letter-spacing: -0.1px;
+}
+.block-navy p { color: rgba(255,255,255,0.75); }
+
+/* RESERVATION BLOCK */
+.block-reservation {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.block-reservation .res-left {}
+.block-reservation .res-right {
+  flex-shrink: 0;
+}
+.res-time {
+  display: inline-block;
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--r-pill);
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: -0.1px;
+  margin-top: 10px;
+}
+.block-navy .res-time {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ── SECTION LABEL ──────────────────────────────────── */
+.sec-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 36px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── TRANSPORT BAR ──────────────────────────────────── */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--r-md);
+  margin: 12px 0;
+  font-size: 13px;
+  font-weight: 340;
+  color: #555;
+  letter-spacing: -0.1px;
+}
+
+/* ── PLACE CARD ─────────────────────────────────────── */
+.place {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 14px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: opacity 0.12s;
+}
+.place:last-child { border-bottom: none; }
+.place:hover { opacity: 0.65; }
+.place:hover .place-name { text-decoration: underline; text-underline-offset: 3px; }
+
+.place-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.place-num.confirmed { background: var(--magenta); }
+
+.place-info { min-width: 0; }
+.place-name {
+  font-size: 16px;
+  font-weight: 540;
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.place-sub {
+  font-size: 13px;
+  font-weight: 320;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.place-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.chip {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip-confirmed {
+  background: rgba(240,54,114,0.1);
+  color: var(--magenta);
+}
+.chip-lime { background: var(--lime); color: #3a5c00; }
+.chip-navy { background: var(--navy); color: var(--white); }
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.15s, color 0.15s;
+  margin-top: 1px;
+}
+.map-btn:hover { border-color: var(--black); color: var(--black); }
+
+/* ── PLACE GROUP ────────────────────────────────────── */
+.places-group { margin-bottom: 8px; }
+
+/* ── PIN LIST VIEW ──────────────────────────────────── */
+#list-view { display: none; }
+#list-view.active { display: block; }
+.pin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-top: 32px;
+}
+.pin-item {
+  background: var(--canvas);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.pin-item:hover { background: var(--surface); }
+.pin-name { font-size: 14px; font-weight: 520; letter-spacing: -0.15px; }
+.pin-area { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); }
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 560px) {
+  .block { padding: 28px 24px; border-radius: var(--r-md); }
+  main { padding: 0 16px 80px; }
+  .day-hero { padding: 36px 0 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+<header>
+  <div class="nav-top">
+    <div class="nav-brand">
+      <span class="wordmark">NYC 2025</span>
+      <span class="date-range">Jun 27 – Jul 3</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-pill-sm btn-secondary" onclick="toggleList()">핀 목록</button>
+    </div>
+  </div>
+  <div class="day-tabs">
+    <button class="tab active" onclick="showDay(0)">D1 · 6/27</button>
+    <button class="tab" onclick="showDay(1)">D2 · 6/28</button>
+    <button class="tab" onclick="showDay(2)">D3 · 6/29</button>
+    <button class="tab" onclick="showDay(3)">D4 · 6/30</button>
+    <button class="tab" onclick="showDay(4)">D5 · 7/1</button>
+    <button class="tab" onclick="showDay(5)">D6 · 7/2</button>
+    <button class="tab" onclick="showDay(6)">D7 · 7/3</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ ITINERARY ═══════════════════════════ -->
+<main id="itinerary">
+
+<!-- ───────────────────────────── D1 ───────────────────────────── -->
+<div class="day-section active" id="day-0">
+  <div class="day-hero">
+    <span class="eyebrow t-eyebrow">Friday · June 27</span>
+    <h2 class="t-display-lg">도착, Tribeca</h2>
+    <p class="sub">JFK 입국 후 체크인. 가볍게 동네 산책.</p>
+  </div>
+
+  <div class="block block-lime">
+    <div class="block-label">이동 팁</div>
+    <h3>JFK → 숙소</h3>
+    <p>Yellow Cab 정찰제 약 $70 · 30–60분. 짐 많으면 택시 추천. 체크인 후 Tribeca 근처에서 저녁.</p>
+  </div>
+
+  <div class="sec-label">숙소</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Hilton+Garden+Inn+New+York+Tribeca+369+Washington+St" target="_blank">
+      <div class="place-num">H</div>
+      <div class="place-info">
+        <div class="place-name">힐튼 가든 인 뉴욕 / 트라이베카</div>
+        <div class="place-sub">369 Washington St · Tribeca · 6박 베이스캠프</div>
+        <div class="place-tags"><span class="chip">숙소</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Hilton+Garden+Inn+Tribeca+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">저녁</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Delmonico%27s+56+Beaver+St+New+York" target="_blank">
+      <div class="place-num">1</div>
+      <div class="place-info">
+        <div class="place-name">Jacques Torres Chocolate</div>
+        <div class="place-sub">Tribeca · 초콜릿·핫초코 · 숙소 근처 산책 코스</div>
+        <div class="place-tags"><span class="chip">초콜릿</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Jacques+Torres+Chocolate+Tribeca" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+</div>
+
+<!-- ───────────────────────────── D2 ───────────────────────────── -->
+<div class="day-section" id="day-1">
+  <div class="day-hero">
+    <span class="eyebrow t-eyebrow">Saturday · June 28</span>
+    <h2 class="t-display-lg">SoHo + West Village</h2>
+    <p class="sub">패션 핀 집중 공략. 저녁은 예약 완료.</p>
+  </div>
+
+  <div class="block block-lilac block-reservation">
+    <div class="block-label">예약 확정</div>
+    <div class="res-left">
+      <h3>Delmonico's</h3>
+      <p>56 Beaver St, Financial District<br>미국 최초 레스토랑 1837년 · 클래식 파인다이닝</p>
+    </div>
+    <div class="res-right">
+      <div class="res-time">🍽 18:00 예약</div>
+    </div>
+  </div>
+
+  <div class="sec-label">오전 · 아침</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Apollo+Bagels+West+Village+NYC" target="_blank">
+      <div class="place-num">1</div>
+      <div class="place-info">
+        <div class="place-name">Apollo Bagels</div>
+        <div class="place-sub">West Village · NYC 화제 베이글 · 오픈 전 도착 추천</div>
+        <div class="place-tags"><span class="chip">베이글</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Apollo+Bagels+West+Village" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Devocion+Coffee+New+York" target="_blank">
+      <div class="place-num">2</div>
+      <div class="place-info">
+        <div class="place-name">데보시온 (Devoción)</div>
+        <div class="place-sub">SoHo · 콜롬비아 스페셜티 커피 · 화원 같은 인테리어</div>
+        <div class="place-tags"><span class="chip">카페</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Devocion+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">오전 · 쇼핑 — SoHo / NoLita</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Aime+Leon+Dore+New+York" target="_blank">
+      <div class="place-num">3</div>
+      <div class="place-info">
+        <div class="place-name">Aimé Leon Dore</div>
+        <div class="place-sub">NoLita · NYC 대표 플래그십 · 카페 병설 · 핵심 방문지</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">패션</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Aime+Leon+Dore+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=BAGGU+SoHo+New+York" target="_blank">
+      <div class="place-num">4</div>
+      <div class="place-info">
+        <div class="place-name">BAGGU SoHo</div>
+        <div class="place-sub">SoHo · 에코백·파우치 · 기념품 최적</div>
+        <div class="place-tags"><span class="chip">액세서리</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=BAGGU+SoHo+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Supreme+Lafayette+New+York" target="_blank">
+      <div class="place-num">5</div>
+      <div class="place-info">
+        <div class="place-name">Supreme</div>
+        <div class="place-sub">SoHo · Lafayette St 본점 · 토요일 인파 유의</div>
+        <div class="place-tags"><span class="chip">스트릿웨어</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Supreme+Lafayette+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Sandy+Liang+New+York" target="_blank">
+      <div class="place-num">6</div>
+      <div class="place-info">
+        <div class="place-name">Sandy Liang</div>
+        <div class="place-sub">LES · NYC 출신 디자이너 · 플리스·드레스 인기</div>
+        <div class="place-tags"><span class="chip">패션</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Sandy+Liang+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=The+Row+boutique+New+York" target="_blank">
+      <div class="place-num">7</div>
+      <div class="place-info">
+        <div class="place-name">The Row</div>
+        <div class="place-sub">SoHo · 올슨 자매 미니멀 럭셔리 · 인테리어도 볼거리</div>
+        <div class="place-tags"><span class="chip">럭셔리</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=The+Row+boutique+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Standard+Products+New+York" target="_blank">
+      <div class="place-num">8</div>
+      <div class="place-info">
+        <div class="place-name">Standard Products</div>
+        <div class="place-sub">SoHo · 생활용품 셀렉트샵 · 굿즈</div>
+        <div class="place-tags"><span class="chip">라이프스타일</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Standard+Products+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="transport">🚶 SoHo → West Village 도보 15분 · Spring St → Bleecker 방향</div>
+
+  <div class="sec-label">오후 · 점심 — West Village</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=L+industrie+Pizzeria+West+Village" target="_blank">
+      <div class="place-num">9</div>
+      <div class="place-info">
+        <div class="place-name">L'industrie Pizzeria</div>
+        <div class="place-sub">West Village · NYT 선정 · 버터 슬라이스 필수</div>
+        <div class="place-tags"><span class="chip">피자</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=L+industrie+Pizzeria+West+Village" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">저녁 · 예약</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Delmonico%27s+56+Beaver+St+New+York" target="_blank">
+      <div class="place-num confirmed">✓</div>
+      <div class="place-info">
+        <div class="place-name">Delmonico's</div>
+        <div class="place-sub">56 Beaver St · Financial District · 도보 이동</div>
+        <div class="place-tags"><span class="chip chip-confirmed">예약 확정 18:00</span><span class="chip">파인다이닝</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Delmonico%27s+56+Beaver+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+</div>
+
+<!-- ───────────────────────────── D3 ───────────────────────────── -->
+<div class="day-section" id="day-2">
+  <div class="day-hero">
+    <span class="eyebrow t-eyebrow">Sunday · June 29</span>
+    <h2 class="t-display-lg">Brooklyn + Top of the Rock</h2>
+    <p class="sub">낮엔 Williamsburg · DUMBO. 저녁은 탑오브더락 야경.</p>
+  </div>
+
+  <div class="block block-navy block-reservation">
+    <div class="block-label">예약 확정</div>
+    <div class="res-left">
+      <h3>Top of the Rock</h3>
+      <p>30 Rockefeller Plaza · 6월 말 NYC 일몰 약 20:29<br>19:40 입장으로 황금빛 매직아워 감상</p>
+    </div>
+    <div class="res-right">
+      <div class="res-time">🌆 19:40 예약</div>
+    </div>
+  </div>
+
+  <div class="transport">🚇 호텔 → Williamsburg: L train · 14St/8Av → Bedford Av · 약 20분</div>
+
+  <div class="sec-label">오전 · 아침 — Williamsburg</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Radio+Bakery+Brooklyn" target="_blank">
+      <div class="place-num">1</div>
+      <div class="place-info">
+        <div class="place-name">Radio Bakery</div>
+        <div class="place-sub">Crown Heights · 크루아상·빵 SNS 핫플 · 오픈런 추천</div>
+        <div class="place-tags"><span class="chip">베이커리</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Radio+Bakery+Brooklyn" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Camelback+Sandwich+Espresso+New+York" target="_blank">
+      <div class="place-num">2</div>
+      <div class="place-info">
+        <div class="place-name">카멜백 샌드위치 & 에스프레소</div>
+        <div class="place-sub">Williamsburg · 에스프레소 + 샌드위치 · 아침 식사</div>
+        <div class="place-tags"><span class="chip">카페</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Camelback+Sandwich+Espresso+NYC" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">오전 · 쇼핑 — Williamsburg</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Bode+Williamsburg+New+York" target="_blank">
+      <div class="place-num">3</div>
+      <div class="place-info">
+        <div class="place-name">Bode Men's + Women's</div>
+        <div class="place-sub">Williamsburg · 퀼트·페이즐리 · 남성관·여성관 분리</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">패션</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Bode+Williamsburg" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Still+Here+denim+New+York" target="_blank">
+      <div class="place-num">4</div>
+      <div class="place-info">
+        <div class="place-name">Still Here</div>
+        <div class="place-sub">Williamsburg · NYC 데님 브랜드</div>
+        <div class="place-tags"><span class="chip">데님</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Still+Here+denim+NYC" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=BATHHOUSE+Williamsburg+Brooklyn" target="_blank">
+      <div class="place-num">5</div>
+      <div class="place-info">
+        <div class="place-name">BATHHOUSE</div>
+        <div class="place-sub">Williamsburg · 사우나·온수풀 · 사전 온라인 예약 필수</div>
+        <div class="place-tags"><span class="chip">스파</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=BATHHOUSE+Williamsburg" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="transport">🚖 Williamsburg → DUMBO: 택시 10분 · $15 내외</div>
+
+  <div class="sec-label">오후 — DUMBO</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Jacques+Torres+Chocolate+Dumbo" target="_blank">
+      <div class="place-num">6</div>
+      <div class="place-info">
+        <div class="place-name">Jacques Torres Chocolate — Dumbo</div>
+        <div class="place-sub">DUMBO · 브루클린 브릿지 포토스팟 근처 · 핫초코</div>
+        <div class="place-tags"><span class="chip">초콜릿</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Jacques+Torres+Chocolate+Dumbo" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Brooklyn+Brewery+Williamsburg" target="_blank">
+      <div class="place-num">7</div>
+      <div class="place-info">
+        <div class="place-name">브루클린 양조장</div>
+        <div class="place-sub">Williamsburg · Brooklyn Brewery · 일요일 14:00~</div>
+        <div class="place-tags"><span class="chip">브루어리</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Brooklyn+Brewery" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="transport">🚇 DUMBO → Midtown: F train → 34St-Herald Sq · 약 25분 · 19:00 출발 추천</div>
+
+  <div class="sec-label">저녁 · 예약</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Top+of+the+Rock+30+Rockefeller+Plaza+New+York" target="_blank">
+      <div class="place-num confirmed">✓</div>
+      <div class="place-info">
+        <div class="place-name">Top of the Rock</div>
+        <div class="place-sub">30 Rockefeller Plaza · Midtown · 6월 말 일몰 20:29 · 매직아워</div>
+        <div class="place-tags"><span class="chip chip-confirmed">예약 확정 19:40</span><span class="chip">전망대</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Top+of+the+Rock+Rockefeller+Center" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+</div>
+
+<!-- ───────────────────────────── D4 ───────────────────────────── -->
+<div class="day-section" id="day-3">
+  <div class="day-hero">
+    <span class="eyebrow t-eyebrow">Monday · June 30</span>
+    <h2 class="t-display-lg">Queens — 미술관 데이</h2>
+    <p class="sub">노구치 뮤지엄 + MoMA PS1. 두 핵심 핀 하루에.</p>
+  </div>
+
+  <div class="block block-mint">
+    <div class="block-label">이동 가이드</div>
+    <h3>Long Island City, Queens</h3>
+    <p>7 train · Times Sq → Court Sq · 15분. 노구치 오전, PS1 오후. 두 미술관 도보 10분 거리.</p>
+  </div>
+
+  <div class="sec-label">아침</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=La+Cabra+Coffee+NYC" target="_blank">
+      <div class="place-num">1</div>
+      <div class="place-info">
+        <div class="place-name">La Cabra</div>
+        <div class="place-sub">East Village / Midtown · 덴마크 스페셜티 · Queens 전 픽업</div>
+        <div class="place-tags"><span class="chip">카페</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=La+Cabra+Coffee+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">오전 → 오후 · 미술관</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Noguchi+Museum+Queens+New+York" target="_blank">
+      <div class="place-num">2</div>
+      <div class="place-info">
+        <div class="place-name">The Noguchi Museum</div>
+        <div class="place-sub">Long Island City · 이사무 노구치 조각 정원 · 약 1.5시간</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">조각·디자인</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Noguchi+Museum+Queens" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=MoMA+PS1+Long+Island+City" target="_blank">
+      <div class="place-num">3</div>
+      <div class="place-info">
+        <div class="place-name">MoMA PS1</div>
+        <div class="place-sub">Long Island City · 현대·실험미술 · 약 2시간</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">현대미술</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=MoMA+PS1+Queens" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="transport">🚇 Queens → Manhattan 복귀: 7 train · Court Sq → Times Sq</div>
+
+  <div class="sec-label">저녁</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Forma+Pasta+Factory+New+York" target="_blank">
+      <div class="place-num">4</div>
+      <div class="place-info">
+        <div class="place-name">Forma Pasta Factory</div>
+        <div class="place-sub">Chelsea / UES 두 지점 · 신선 수제 파스타 · 합리적</div>
+        <div class="place-tags"><span class="chip">이탈리안</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Forma+Pasta+Factory+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+</div>
+
+<!-- ───────────────────────────── D5 ───────────────────────────── -->
+<div class="day-section" id="day-4">
+  <div class="day-hero">
+    <span class="eyebrow t-eyebrow">Tuesday · July 1</span>
+    <h2 class="t-display-lg">MoMA + Hudson Yards</h2>
+    <p class="sub">미드타운 아트 & 건축. 화요일 Whitney 무료 저녁.</p>
+  </div>
+
+  <div class="sec-label">아침</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Levain+Bakery+New+York" target="_blank">
+      <div class="place-num">1</div>
+      <div class="place-info">
+        <div class="place-name">Levain Bakery</div>
+        <div class="place-sub">UWS / Midtown · NYC 명물 초코칩 쿠키</div>
+        <div class="place-tags"><span class="chip">베이커리</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Levain+Bakery+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">오전 · 미술관</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=MoMA+New+York+11+W+53rd+St" target="_blank">
+      <div class="place-num">2</div>
+      <div class="place-info">
+        <div class="place-name">뉴욕 현대 미술관 (MoMA)</div>
+        <div class="place-sub">Midtown · 53rd St · 고흐·마티스·워홀 · 약 3시간 · 사전 예약 추천</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">현대미술관</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=MoMA+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=MoMA+Design+Store+New+York" target="_blank">
+      <div class="place-num">3</div>
+      <div class="place-info">
+        <div class="place-name">모마 디자인 스토어</div>
+        <div class="place-sub">MoMA 바로 옆 · 디자인 굿즈 쇼핑</div>
+        <div class="place-tags"><span class="chip">디자인</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=MoMA+Design+Store+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="transport">🚇 MoMA → Hudson Yards: C/E train → 34St · 도보 10분</div>
+
+  <div class="sec-label">오후 — Hudson Yards → Chelsea</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Vessel+Hudson+Yards+New+York" target="_blank">
+      <div class="place-num">4</div>
+      <div class="place-info">
+        <div class="place-name">베슬 (Vessel)</div>
+        <div class="place-sub">Hudson Yards · 토머스 헤더윅 설계 · 야외 무료</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">랜드마크</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Vessel+Hudson+Yards" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Chelsea+Market+75+9th+Ave+New+York" target="_blank">
+      <div class="place-num">5</div>
+      <div class="place-info">
+        <div class="place-name">첼시 마켓</div>
+        <div class="place-sub">Chelsea · LOS TACOS No.1 포함 · 저녁 식사 겸</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">푸드홀</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Chelsea+Market+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="block block-cream">
+    <div class="block-label">오늘의 팁</div>
+    <h3>화요일 Whitney 무료</h3>
+    <p>휘트니 미술관 매주 화요일 19:00–22:00 무료 입장. 허드슨강 뷰 루프탑 추천.</p>
+  </div>
+
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Whitney+Museum+99+Gansevoort+St+New+York" target="_blank">
+      <div class="place-num">6</div>
+      <div class="place-info">
+        <div class="place-name">휘트니 미술관</div>
+        <div class="place-sub">Meatpacking · 미국 현대미술 · 루프탑 허드슨 뷰</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">미술관</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Whitney+Museum+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+</div>
+
+<!-- ───────────────────────────── D6 ───────────────────────────── -->
+<div class="day-section" id="day-5">
+  <div class="day-hero">
+    <span class="eyebrow t-eyebrow">Wednesday · July 2</span>
+    <h2 class="t-display-lg">Guggenheim + Upper East</h2>
+    <p class="sub">뮤지엄 마일 + 5번가 브랜드 투어. 독립기념일 전날.</p>
+  </div>
+
+  <div class="transport">🚇 4/5/6 train → 86th St · 구겐하임 → 5번가 남쪽으로 걸어 내려오는 코스</div>
+
+  <div class="sec-label">오전 · 미술관</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Guggenheim+Museum+1071+5th+Ave+New+York" target="_blank">
+      <div class="place-num">1</div>
+      <div class="place-info">
+        <div class="place-name">솔로몬 R. 구겐하임 미술관</div>
+        <div class="place-sub">Upper East Side · 프랭크 로이드 라이트 건물 · 약 2시간</div>
+        <div class="place-tags"><span class="chip chip-lime">핵심 핀</span><span class="chip">미술관</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Guggenheim+Museum+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">오후 · 쇼핑</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Polo+Ralph+Lauren+Madison+Ave+867+New+York" target="_blank">
+      <div class="place-num">2</div>
+      <div class="place-info">
+        <div class="place-name">Polo Ralph Lauren</div>
+        <div class="place-sub">Upper East Side · 72nd St 저택 플래그십 · 건물 자체가 볼거리</div>
+        <div class="place-tags"><span class="chip">패션</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Polo+Ralph+Lauren+Madison+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=CHIMI+sunglasses+New+York" target="_blank">
+      <div class="place-num">3</div>
+      <div class="place-info">
+        <div class="place-name">CHIMI</div>
+        <div class="place-sub">SoHo · 스웨덴 선글라스 · 여름 필수템</div>
+        <div class="place-tags"><span class="chip">선글라스</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=CHIMI+sunglasses+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Buck+Mason+New+York" target="_blank">
+      <div class="place-num">4</div>
+      <div class="place-info">
+        <div class="place-name">Buck Mason</div>
+        <div class="place-sub">SoHo · 캘리포니아 감성 기본템 · 티셔츠·데님</div>
+        <div class="place-tags"><span class="chip">패션</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Buck+Mason+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Self+Edge+New+York+denim" target="_blank">
+      <div class="place-num">5</div>
+      <div class="place-info">
+        <div class="place-name">Self Edge</div>
+        <div class="place-sub">LES · 프리미엄 데님 셀렉트 · Iron Heart · Oni</div>
+        <div class="place-tags"><span class="chip">데님</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Self+Edge+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">저녁 · 마지막 밤</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Venchi+Columbus+Circle+New+York" target="_blank">
+      <div class="place-num">6</div>
+      <div class="place-info">
+        <div class="place-name">Venchi Chocolate & Gelato</div>
+        <div class="place-sub">Columbus Circle · 이탈리아 젤라토 · Central Park 가는 길</div>
+        <div class="place-tags"><span class="chip">젤라토</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Venchi+Columbus+Circle" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Ai+Fiori+400+5th+Ave+New+York" target="_blank">
+      <div class="place-num">7</div>
+      <div class="place-info">
+        <div class="place-name">Ai Fiori</div>
+        <div class="place-sub">Midtown · 이탈리아-리비에라 파인다이닝 · 마지막 밤</div>
+        <div class="place-tags"><span class="chip">파인다이닝</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Ai+Fiori+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+</div>
+
+<!-- ───────────────────────────── D7 ───────────────────────────── -->
+<div class="day-section" id="day-6">
+  <div class="day-hero">
+    <span class="eyebrow t-eyebrow">Thursday · July 3</span>
+    <h2 class="t-display-lg">출발 전 마지막 아침</h2>
+    <p class="sub">베이글 + 기념품 픽업 후 JFK. 독립기념일 전날 교통 혼잡.</p>
+  </div>
+
+  <div class="block block-coral">
+    <div class="block-label">공항 팁</div>
+    <h3>JFK 국제선 3시간 전 도착</h3>
+    <p>7/3은 독립기념일 전날 — 교통 매우 혼잡. Yellow Cab $70–90 · 약 45–90분 소요. 여유 있게 출발.</p>
+  </div>
+
+  <div class="sec-label">아침</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Popup+Bagels+New+York" target="_blank">
+      <div class="place-num">1</div>
+      <div class="place-info">
+        <div class="place-name">Popup Bagels</div>
+        <div class="place-sub">UES / West Village · 마지막 NYC 베이글 · 크림치즈 필수</div>
+        <div class="place-tags"><span class="chip">베이글</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Popup+Bagels+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=Zibetto+Espresso+Bar+New+York" target="_blank">
+      <div class="place-num">2</div>
+      <div class="place-info">
+        <div class="place-name">Zibetto Espresso Bar</div>
+        <div class="place-sub">5th Ave · Midtown · 이탈리안 스탠딩 에스프레소</div>
+        <div class="place-tags"><span class="chip">에스프레소</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Zibetto+Espresso+Bar+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+
+  <div class="sec-label">기념품</div>
+  <div class="places-group">
+    <a class="place" href="https://maps.google.com/?q=Jacques+Torres+Chocolate+New+York" target="_blank">
+      <div class="place-num">3</div>
+      <div class="place-info">
+        <div class="place-name">Jacques Torres Chocolate</div>
+        <div class="place-sub">여러 지점 · 선물용 초콜릿 박스</div>
+        <div class="place-tags"><span class="chip">초콜릿</span><span class="chip">기념품</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Jacques+Torres+Chocolate+New+York" target="_blank">↗ 지도</a>
+    </a>
+    <a class="place" href="https://maps.google.com/?q=See%27s+Candies+New+York" target="_blank">
+      <div class="place-num">4</div>
+      <div class="place-info">
+        <div class="place-name">See's Candies</div>
+        <div class="place-sub">Penn Station / Times Sq · 박스 선물 · 공항 가는 길</div>
+        <div class="place-tags"><span class="chip">초콜릿</span><span class="chip">기념품</span></div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=See%27s+Candies+New+York" target="_blank">↗ 지도</a>
+    </a>
+  </div>
+</div>
+
+</main>
+
+<!-- ═══════════════════════════ PIN LIST ═══════════════════════════ -->
+<div id="list-view">
+  <main>
+    <div class="day-hero">
+      <span class="eyebrow t-eyebrow">저장된 핀 · 뉴욕</span>
+      <h2 class="t-display-lg">NYC 핀 목록</h2>
+      <p class="sub">구글맵에서 저장한 뉴욕 장소 47곳</p>
+    </div>
+    <div class="pin-grid" id="pinGrid"></div>
+  </main>
+</div>
+
+<script>
+const pins = [
+  ['Aimé Leon Dore','NoLita · 패션'],['BAGGU SoHo','SoHo · 액세서리'],['Supreme','SoHo · 스트릿웨어'],
+  ['Sandy Liang','LES · 패션'],['The Row','SoHo · 럭셔리'],['Buck Mason','SoHo · 패션'],
+  ['CHIMI','SoHo · 선글라스'],['Self Edge','LES · 데님'],['Still Here','Williamsburg · 데님'],
+  ["Bode Men's","Williamsburg · 패션"],["Bode Women's","Williamsburg · 패션"],
+  ['Standard Products','SoHo · 라이프스타일'],['FRONT 11201','Brooklyn Heights · 셀렉트'],
+  ['모마 디자인 스토어','Midtown · 디자인'],['Polo Ralph Lauren','Upper East · 패션'],
+  ['MoMA PS1','Long Island City · 현대미술관'],['The Noguchi Museum','Long Island City · 조각·디자인'],
+  ['뉴욕 현대 미술관','Midtown · 현대미술관'],['솔로몬 R. 구겐하임','Upper East · 미술관'],
+  ['휘트니 미술관','Meatpacking · 미술관'],['베슬 (Vessel)','Hudson Yards · 랜드마크'],
+  ['Top of the Rock','Midtown · 전망대'],
+  ['Apollo Bagels','West Village · 베이글'],['Popup Bagels','UES · 베이글'],
+  ['Levain Bakery','UWS/Midtown · 베이커리'],['Radio Bakery','Crown Heights · 베이커리'],
+  ["Mary O's Irish Soda Bread",'LES · 베이커리'],['데보시온 (Devoción)','Williamsburg · 카페'],
+  ['La Cabra','East Village · 카페'],['카멜백 샌드위치&에스프레소','Williamsburg · 카페'],
+  ['Zibetto Espresso Bar','5th Ave · 에스프레소'],
+  ["L'industrie Pizzeria",'West Village · 피자'],['Taqueria Ramirez','West Village · 타코'],
+  ['LOS TACOS No.1','Chelsea Market · 타코'],['Forma Pasta Factory','Chelsea/UES · 이탈리안'],
+  ['Jacques Torres Chocolate','Tribeca · 초콜릿'],["Jacques Torres Chocolate Dumbo",'DUMBO · 초콜릿'],
+  ['Venchi Gelato','Columbus Circle · 젤라토'],["See's Candies",'Penn/Times Sq · 초콜릿'],
+  ['Ai Fiori','Midtown · 파인다이닝'],["Delmonico's",'FiDi · 레스토랑'],
+  ['브루클린 양조장','Williamsburg · 브루어리'],['첼시 마켓','Chelsea · 푸드홀'],
+  ['BATHHOUSE','Williamsburg · 스파'],['Happy Beginnings Studio','NYC · 스튜디오'],
+  ['그리나크르 공원','Gowanus · 공원'],['매디슨 스퀘어 가든','Midtown · 경기장'],
+  ['힐튼 가든 인 트라이베카','Tribeca · 숙소'],
+];
+
+const grid = document.getElementById('pinGrid');
+pins.forEach(([name, area]) => {
+  const el = document.createElement('a');
+  el.className = 'pin-item';
+  el.href = `https://maps.google.com/?q=${encodeURIComponent(name + ' New York')}`;
+  el.target = '_blank';
+  el.innerHTML = `<div class="pin-name">${name}</div><div class="pin-area">${area}</div>`;
+  grid.appendChild(el);
+});
+
+function showDay(i) {
+  document.querySelectorAll('.day-section').forEach((el, j) => el.classList.toggle('active', i === j));
+  document.querySelectorAll('.tab').forEach((el, j) => el.classList.toggle('active', i === j));
+  document.getElementById('itinerary').style.display = '';
+  document.getElementById('list-view').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let listOpen = false;
+function toggleList() {
+  listOpen = !listOpen;
+  document.getElementById('list-view').style.display = listOpen ? 'block' : 'none';
+  document.getElementById('itinerary').style.display = listOpen ? 'none' : '';
+  document.querySelector('.btn-secondary').textContent = listOpen ? '← 일정표' : '핀 목록';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
